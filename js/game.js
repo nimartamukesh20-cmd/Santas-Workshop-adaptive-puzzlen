@@ -192,3 +192,13 @@ document.getElementById("hint").addEventListener('click', function() {
         document.getElementById("hint").disabled = true;
     }
 });
+
+document.getElementById("restart").addEventListener('click', function() {
+    clearInterval(timer);
+    moves=0;
+    secs=0;
+    document.getElementById("moves").textContent = moves;
+    document.getElementById("time").textContent = "00:00";
+    createBoard();
+    drawBoard();
+});
