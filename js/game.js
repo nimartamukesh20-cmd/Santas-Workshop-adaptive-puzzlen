@@ -34,6 +34,7 @@ function setHints(){
     else if (boardSize==8){hintsLeft=2;}
     else {hintsLeft=1;}
     document.getElementById("hints").textContent = hintsLeft;
+    document.getElementById("hint").disabled = false;
 }
 
 function drawBoard() {
