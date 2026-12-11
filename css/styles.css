@@ -1,0 +1,83 @@
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background-color: #eef3f8;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+}
+h1{
+    color: #b22222;
+}
+
+#game-info{
+    display: flex;
+    justify-content: center;
+    gap: 43px;
+    margin: 20px 0;
+    font-size: 19px;
+}
+#shuffle{
+    padding: 10px 20px;
+    font-size: 17px;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+#board{
+    width: 500px;
+    height: 500px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 2px;
+    justify-content: center;
+    background: white;
+}
+
+.tile{
+    border: 1px solid #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 24px;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    cursor: pointer;
+    background-size: 500px 500px;
+    transition: transform 0.2s, box-shadow 0.2s, border 0.2s;
+}
+.tile:hover{
+    transform: scale(1.05);
+}
+
+.empty{
+    background-image: none;
+    background: #dddddd;
+}
+.movable{
+    border: 3px solid goldenrod;
+    box-shadow: 0 0 13px goldenrod;
+    transform: scale(1.05);
+    transition: all 0.2s ease-in-out;
+}
+
+#message.hidden{ display: none; }
+
+#message{
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.message-content{
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+}
+ .preview .tile{
+    opacity: 0.40;
+ }

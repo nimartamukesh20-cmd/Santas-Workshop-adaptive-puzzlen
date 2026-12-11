@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santa's Workshop</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <h1>🎅Welcome to Santa's Workshop🎅</h1>
+    <div id="game-info">
+        <p>Time: <span id="time">00:00</span></p>
+        <p>Moves: <span id="moves">0</span></p>
+        <p>Hints Left: <span id="hints">4</span></p>
+    </div>
+    <button id="start">Start Game</button>
+    <button id="shuffle">Shuffle</button>
+    <select id="size">
+        <option value="3">3x3</option>
+        <option value="4" selected>4x4</option>
+        <option value="6">6x6</option>
+        <option value="8">8x8</option>
+        <option value="10">10x10</option>
+    </select>
+    <select id="theme">
+        <option value="winter">Winter</option>
+        <option value="santa">Santa</option>
+        <option value="gingerbread">Gingerbread</option>
+    </select>
+    <button id="preview">Preview</button>
+    <button id="hint">Hint</button>
+    <div id="board"></div>
+    <div id="message" class="hidden">
+        <div class="message-content">
+            <h2>🎉 Congratulations! Puzzle Completed!🎉</h2>
+            <p id="result"></p>
+            <button id="playAgain">Play Again</button>
+        </div>
+    </div>
+    <script src="js/game.js"></script>
+</body>
+</html>
