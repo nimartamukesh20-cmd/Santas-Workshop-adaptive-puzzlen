@@ -94,9 +94,6 @@ h1{
     animation: popup 0.4s;
     animation: bounce 0.5s;
 }
- .preview .tile{
-    opacity: 0.40;
- }
 
  button{
     background: #b22222;
@@ -161,3 +158,5 @@ h1{
         transform:scale(1);
     }
  }
+
+ 

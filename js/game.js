@@ -169,30 +169,31 @@ document.getElementById("theme").addEventListener('change', function() {
     drawBoard();
 });
 
-document.getElementById("preview").addEventListener('click', function() {
-    let board = document.getElementById('board');
-    board.classList.add('preview');
-    setTimeout(function() {
-        board.classList.remove('preview');
-    }, 5000);
-});
-
-document.getElementById("hint").addEventListener('click', function() {
+document.getElementById("hint").addEventListener("click", function(){
     if (hintsLeft == 0) {
         alert("No hints left!");
         return;
     }
     hintsLeft--;
     document.getElementById("hints").textContent = hintsLeft;
-    let boardContainer = document.getElementById('board');
-    boardContainer.classList.add('preview');
-    setTimeout(function() {
-        boardContainer.classList.remove('preview');
+    let boardDiv = document.getElementById("board");
+    boardDiv.style.visibility = "hidden";
+    let img = document.createElement("img");
+    img.id = "tempPreview";
+    img.src = "images/" + theme + ".jpg";
+    img.style.width = "500px";
+    img.style.height = "500px";
+    img.style.borderRadius="10px";
+    boardDiv.parentNode.insertBefore(img, boardDiv);
+
+    setTimeout(function(){
+        img.remove();
+        boardDiv.style.visibility = "visible";
     }, 3000);
-    if (hintsLeft == 0) {
-        document.getElementById("hint").disabled = true;
+    if (hintsLeft == 0){
+        document.getElementById("hint").disabled=true;
     }
-});
+})
 
 document.getElementById("restart").addEventListener('click', function() {
     clearInterval(timer);
@@ -203,3 +204,16 @@ document.getElementById("restart").addEventListener('click', function() {
     createBoard();
     drawBoard();
 });
+
+document.getElementById("giveup").addEventListener('click', function() {
+    clearInterval(timer);
+    board =[];
+    let totalTiles = boardSize * boardSize;
+    for (let i = 1; i < totalTiles; i++) {
+        board.push(i);
+    }
+    board.push(0);
+    drawBoard();
+    alert("You gave up! The puzzle has been reset.");
+});
+
