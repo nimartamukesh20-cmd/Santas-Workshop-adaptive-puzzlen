@@ -3,44 +3,215 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Santa's Workshop</title>
+    <meta name="theme-color" content="#eef3f8">
+    <title>Santa's Workshop – Adaptive Fifteen Puzzle</title>
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <h1>🎅Welcome to Santa's Workshop🎅</h1>
-    <div id="game-info">
-        <p>Time: <span id="time">00:00</span></p>
-        <p>Moves: <span id="moves">0</span></p>
-        <p>Hints Left: <span id="hints">4</span></p>
-    </div>
-    <button id="start">Start Game</button>
-    <button id="shuffle">Shuffle</button>
-    <br><br>
-    <select id="size">
-        <option value="3">3x3</option>
-        <option value="4" selected>4x4</option>
-        <option value="6">6x6</option>
-        <option value="8">8x8</option>
-        <option value="10">10x10</option>
-    </select>
-    <select id="theme">
-        <option value="winter">Winter</option>
-        <option value="santa">Santa</option>
-        <option value="gingerbread">Gingerbread</option>
-    </select>
-    <button id="preview">Preview</button>
-    <button id="hint">Hint</button>
-    <br><br>
-    <div id="board"></div>
-    <br><br>
-    <button id="restart">Restart</button>
-    <div id="message" class="hidden">
-        <div class="message-content">
-            <h2>🎉 Congratulations! Puzzle Completed!🎉</h2>
-            <p id="result"></p>
-            <button id="playAgain">Play Again</button>
+    <main class="app-shell">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">A festive sliding puzzle</p>
+                <h1>🎅 Santa's Workshop 🎅</h1>
+                <p class="subtitle">Slide a row or column into place and help Santa finish the picture.</p>
+            </div>
+            <button id="dark-mode" type="button" aria-pressed="false">Night mode</button>
+        </header>
+
+        <section class="game-panel" aria-label="Puzzle controls and statistics">
+            <div id="game-info" class="stats">
+                <p><span>Time</span><strong id="time">00:00</strong></p>
+                <p><span>Moves</span><strong id="moves">0</strong></p>
+                <p><span>Hints left</span><strong id="hints">0</strong></p>
+                <p><span>Previews left</span><strong id="previews">0</strong></p>
+            </div>
+
+            <div class="control-row primary-controls">
+                <button id="start" type="button">Start Game</button>
+                <button id="shuffle" type="button" class="secondary">Shuffle &amp; Start</button>
+                <button id="pause" type="button" class="secondary" disabled>Pause</button>
+                <button id="restart" type="button" class="secondary" disabled>Restart</button>
+            </div>
+
+            <div class="control-row settings">
+                <label for="size">Board size</label>
+                <select id="size">
+                    <option value="3">3 × 3</option>
+                    <option value="4" selected>4 × 4</option>
+                    <option value="6">6 × 6</option>
+                    <option value="8">8 × 8</option>
+                    <option value="10">10 × 10</option>
+                </select>
+                <label for="theme">Picture</label>
+                <select id="theme">
+                    <option value="winter">Winter</option>
+                    <option value="santa">Santa</option>
+                    <option value="gingerbread">Gingerbread</option>
+                </select>
+                <button id="preview" type="button" class="secondary" disabled>Preview</button>
+                <button id="hint" type="button" class="secondary" disabled>Hint</button>
+            </div>
+
+            <div class="control-row audio-controls" aria-label="Audio controls">
+                <button id="music-toggle" type="button" aria-pressed="false">Enable music</button>
+                <button id="mute-toggle" type="button" class="secondary" aria-pressed="false">Mute</button>
+                <span class="audio-note">Audio starts only when you choose it.</span>
+            </div>
+        </section>
+
+        <p id="status" class="status-message" role="status" aria-live="polite"></p>
+
+        <section class="progress-panel" aria-label="Adaptive difficulty and visit statistics">
+            <div>
+                <span class="stat-label">Current difficulty</span>
+                <strong id="difficulty">Standard</strong>
+            </div>
+            <div>
+                <span class="stat-label">Recent performance</span>
+                <strong id="performance">No completed runs yet</strong>
+            </div>
+            <div>
+                <span class="stat-label">Completed this visit</span>
+                <strong id="completed-count">0</strong>
+            </div>
+            <div>
+                <span class="stat-label">Abandoned this visit</span>
+                <strong id="abandoned-count">0</strong>
+            </div>
+        </section>
+
+        <details class="service-panel">
+            <summary>Account, saved history, analytics, and leaderboard</summary>
+            <p id="account-status" class="status-message" role="status" aria-live="polite">
+                Sign in to manage your profile and saved game history. Database features require the configured PHP API.
+            </p>
+            <div class="account-forms">
+                <form id="login-form" class="account-form">
+                    <h2>Sign in</h2>
+                    <label for="login-email">Email</label>
+                    <input id="login-email" name="email" type="email" autocomplete="username" maxlength="254" required>
+                    <label for="login-password">Password</label>
+                    <input id="login-password" name="password" type="password" autocomplete="current-password" minlength="12" maxlength="72" required>
+                    <button type="submit">Sign in</button>
+                </form>
+                <form id="register-form" class="account-form">
+                    <h2>Create account</h2>
+                    <label for="register-email">Email</label>
+                    <input id="register-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+                    <label for="register-password">Password (12–72 characters)</label>
+                    <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
+                    <button type="submit">Register</button>
+                </form>
+            </div>
+
+            <section id="account-dashboard" hidden>
+                <div class="account-heading">
+                    <p>Signed in as <strong id="account-email"></strong></p>
+                    <button id="logout" type="button" class="secondary">Sign out</button>
+                </div>
+                <div class="account-forms">
+                    <form id="profile-form" class="account-form">
+                        <h2>Profile</h2>
+                        <label for="display-name">Display name</label>
+                        <input id="display-name" name="displayName" maxlength="40" required>
+                        <button type="submit">Save profile</button>
+                    </form>
+                    <form id="preferences-form" class="account-form">
+                        <h2>Preferences</h2>
+                        <label for="preferred-theme">Picture theme</label>
+                        <select id="preferred-theme" name="theme">
+                            <option value="winter">Winter</option>
+                            <option value="santa">Santa</option>
+                            <option value="gingerbread">Gingerbread</option>
+                        </select>
+                        <label for="preferred-size">Board size</label>
+                        <select id="preferred-size" name="boardSize">
+                            <option value="3">3 × 3</option>
+                            <option value="4">4 × 4</option>
+                            <option value="6">6 × 6</option>
+                            <option value="8">8 × 8</option>
+                            <option value="10">10 × 10</option>
+                        </select>
+                        <button type="submit">Save preferences</button>
+                    </form>
+                </div>
+
+                <div class="account-data">
+                    <div class="data-heading">
+                        <h2>Your progress</h2>
+                        <button id="refresh-account-data" type="button" class="secondary">Refresh saved data</button>
+                    </div>
+                    <div id="analytics-summary" class="analytics-summary">No saved analytics loaded.</div>
+                    <h3>Difficulty progression</h3>
+                    <ol id="difficulty-history" class="history-list"><li>No saved difficulty changes loaded.</li></ol>
+                    <h3>Recent games</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>Date</th><th>Board</th><th>Difficulty</th><th>Time</th><th>Moves</th><th>Status</th></tr></thead>
+                            <tbody id="history-rows"><tr><td colspan="6">No saved history loaded.</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="leaderboard-section">
+                <h2>Leaderboard</h2>
+                <form id="leaderboard-form" class="leaderboard-filters">
+                    <label for="leaderboard-size">Board</label>
+                    <select id="leaderboard-size" name="boardSize">
+                        <option value="3">3 × 3</option>
+                        <option value="4" selected>4 × 4</option>
+                        <option value="6">6 × 6</option>
+                        <option value="8">8 × 8</option>
+                        <option value="10">10 × 10</option>
+                    </select>
+                    <label for="leaderboard-difficulty">Difficulty</label>
+                    <select id="leaderboard-difficulty" name="difficulty">
+                        <option value="all">All</option>
+                        <option value="easy">Easy</option>
+                        <option value="standard" selected>Standard</option>
+                        <option value="challenge">Challenge</option>
+                    </select>
+                    <label for="leaderboard-period">Period</label>
+                    <select id="leaderboard-period" name="period">
+                        <option value="week">Past week</option>
+                        <option value="month" selected>Past month</option>
+                        <option value="all">All time</option>
+                    </select>
+                    <button type="submit">Load leaderboard</button>
+                </form>
+                <p id="leaderboard-status" class="status-message" role="status" aria-live="polite">
+                    Leaderboard data is unavailable until API persistence is configured.
+                </p>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Rank</th><th>Player</th><th>Time</th><th>Moves</th><th>Completed</th></tr></thead>
+                        <tbody id="leaderboard-rows"><tr><td colspan="5">No leaderboard data loaded.</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+        </details>
+
+        <section class="board-wrap" aria-label="Sliding puzzle">
+            <div id="board" role="grid" aria-label="4 by 4 sliding puzzle, ready" tabindex="0"></div>
+            <div id="paused-cover" class="paused-cover" hidden>Paused</div>
+        </section>
+        <p class="keyboard-help">Keyboard: focus the puzzle and use the arrow keys to slide tiles. Tab to reach controls.</p>
+
+        <div id="message" hidden>
+            <div class="message-content" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+                <h2 id="victory-title">🎉 Workshop complete! 🎉</h2>
+                <p id="result"></p>
+                <p id="progression"></p>
+                <button id="playAgain" type="button">Play Again</button>
+                <button id="closeResults" type="button" class="secondary">Close results</button>
+            </div>
         </div>
-    </div>
+        <canvas id="confetti" aria-hidden="true"></canvas>
+    </main>
+    <script src="js/puzzle.js"></script>
+    <script src="js/api.js"></script>
     <script src="js/game.js"></script>
+    <script src="js/account.js"></script>
 </body>
 </html>

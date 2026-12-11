@@ -1,0 +1,119 @@
+# Santa's Workshop – Adaptive Fifteen Puzzle
+
+A browser-based sliding picture puzzle built around Krishna's existing winter,
+Santa, and gingerbread artwork. The project keeps the existing visual design
+and image assets rather than rebuilding the frontend.
+
+## Play
+
+Open `index.html` for a frontend-only visit, or serve the project through PHP
+to use the API. Choose a board and theme, then start. Clicking a tile in the
+empty space's row or column shifts the intervening tiles; arrow keys slide an
+adjacent tile. Pause stops the visible timer. Restart, changing size, starting
+another run, signing out during play, and leaving an active server session mark
+that run abandoned.
+
+The five board sizes are 3×3, 4×4, 6×6, 8×8, and 10×10. Shuffles are generated
+through legal slides and are solvable and unsolved. Easy, Standard, and
+Challenge use increasing scramble lengths and progressively lower hint/preview
+allowances.
+
+## Accounts and saved data
+
+The account panel includes registration and sign-in forms, profile and
+preferences, saved-game history, difficulty progression, analytics, and
+filterable leaderboards. `js/api.js` sends same-origin JSON requests with CSRF
+tokens. The game sends only a session ID and tile index; it does not submit
+scores or claim that a board is solved. The start request contains only the
+requested board size and picture theme; the server chooses the adaptive level
+and creates the board.
+
+PHP validation, ownership checks, session lifecycle services, move rules,
+completion eligibility, adaptive scoring, analytics, and leaderboard ranking
+are implemented in `api/`. The project team has populated the 37-operation
+prepared SQL map in `api/repository.php`; `userByEmail` retains a separate
+inline prepared lookup. A static check confirmed all map keys are used and
+their bound parameter names match their placeholders. This is not a PHP or
+database execution test. Queries still require PHP lint/runtime testing and
+verification against Codd before database-backed behavior can be claimed.
+
+When database connection or persistence is unavailable, gameplay remains
+available, but results are only in page memory, are identified as temporary,
+and are neither stored in localStorage nor synchronized after refresh.
+
+The project owner reports that Codd MySQL authentication currently returns
+ERROR 1045. PHP and a MariaDB/MySQL client are not installed in this workspace,
+so no PHP syntax/endpoint, Codd connection, or database operation is claimed
+as tested. See [DATABASE_PLAN.md](./DATABASE_PLAN.md) for the query review,
+known gaps, and Codd access checklist.
+
+## Adaptive difficulty
+
+For each completed run, performance is the mean of:
+
+- elapsed seconds divided by tile count times the target seconds per tile
+- move count divided by tile count times the target moves per tile
+
+Targets are 10 seconds/6 moves for Easy, 8/5 for Standard, and 6/4 for
+Challenge. The system uses only the last three completed runs. Their average
+score below `0.60` raises difficulty by one level; above `1.25` lowers it by
+one; otherwise the level stays the same. The initial level remains Standard
+until three completed runs are available. Restarted, abandoned, and incomplete
+runs do not affect the estimate. The PHP service applies the same formula to server-computed results. Repository
+completion independently checks the stored solved board, timing, move count,
+score, and adaptive transition before it can persist a result; actual database
+behavior remains unverified until PHP and Codd integration tests run.
+
+## Audio and accessibility
+
+Music and the victory chime are original notes synthesized in the browser with
+Web Audio. Audio begins only after a user gesture, has stop/mute controls, and
+is not resumed after a refresh. The upstream `audio/jingle.mp3` asset is not
+used by this frontend; its source/license is unverified and must be confirmed
+before anyone re-enables it. The existing JPG source/license metadata was not
+provided; verify reuse rights with the team before publication.
+
+The interface supports keyboard focus and arrow-key moves, visible focus
+indicators, live status messages, dark mode, responsive layouts, and reduced
+motion. Confetti is omitted when reduced motion is enabled.
+
+## Run and test
+
+- Frontend only: open `index.html`; data and current-visit results are
+  temporary.
+- PHP/API: from the project root, run `php -S 127.0.0.1:8000` and browse to
+  `http://127.0.0.1:8000/`. Configure the five environment variables described
+  below before attempting database endpoints. PHP is not installed in the
+  current workspace.
+- JavaScript tests:
+  `node --test tests\puzzle.test.js tests\api.test.js`
+
+See [TESTING.md](./TESTING.md) for verified test results and untested items.
+
+## Database environment
+
+Configure these variables in the PHP process environment:
+
+- `PUZZLE_DB_HOST`
+- `PUZZLE_DB_PORT`
+- `PUZZLE_DB_NAME`
+- `PUZZLE_DB_USER`
+- `PUZZLE_DB_PASS`
+
+Never put real credentials in Git, source code, or chat. `.env.example` is an
+empty-name template and `.env` files are ignored.
+
+## Main project files
+
+- `index.html` – puzzle, account, analytics, and leaderboard UI
+- `css/styles.css` – layout, mobile styles, dark mode, and reduced motion
+- `js/puzzle.js` – pure puzzle, solvability, slide, hint, and adaptive rules
+- `js/api.js` – same-origin JSON/CSRF client
+- `js/game.js` and `js/account.js` – gameplay and account UI integration
+- `api/game_rules.php` and `api/services.php` – server-side validation and domain rules
+- `api/repository.php` – typed repository logic and prepared SQL map
+- `api/index.php` – JSON routes and session/CSRF orchestration
+- `tests/` – dependency-free JavaScript unit tests
+- `DATABASE_PLAN.md` – manual database operations and deployment checklist
+- `TESTING.md` – validation evidence and remaining test plan
+- `DEVELOPMENT_JOURNAL.md` – implementation decisions and AI assistance record
