@@ -18,7 +18,13 @@
 body {
     margin: 0;
     padding: 24px;
-    background: var(--page);
+    background-color: var(--page);
+    background-image:
+        linear-gradient(rgba(238, 243, 248, 0.88), rgba(238, 243, 248, 0.88)),
+        url("../images/background.jpg");
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
     color: var(--text);
     font-family: Arial, Helvetica, sans-serif;
     line-height: 1.45;
@@ -36,6 +42,9 @@ body.night {
     --border: #445469;
     --gold: #f2c65d;
     --shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
+    background-image:
+        linear-gradient(rgba(20, 29, 42, 0.88), rgba(20, 29, 42, 0.88)),
+        url("../images/background.jpg");
 }
 
 button,
@@ -433,6 +442,12 @@ td {
     width: 100%;
     height: 100%;
     pointer-events: none;
+}
+
+.site-footer {
+    margin: 24px 0 0;
+    color: var(--muted);
+    text-align: center;
 }
 
 @media (max-width: 640px) {

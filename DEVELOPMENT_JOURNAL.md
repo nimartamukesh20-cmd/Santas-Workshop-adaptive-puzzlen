@@ -177,14 +177,19 @@ during the project defense.
   credentials or private keys were found; `.env.example` contains blank
   values, and test password strings are placeholders.
 - Checked the updated GitHub `main` history before publishing. It had three
-  teammate commits not present in the workspace base. Those changes must be
-  retained during integration. The upstream `audio/jingle.mp3` is not used by
-  the current Web Audio implementation; its source/license remains
-  unverified, as documented in `README.md`.
+  teammate commits not present in the workspace base. Resolved overlapping
+  UI changes by retaining the current gameplay/API implementation, and
+  integrated the upstream background image and footer. The older autoplay
+  audio wiring was not restored because the current Web Audio controls already
+  meet the explicit-gesture behavior. The upstream `audio/jingle.mp3` remains
+  unused and its source/license is unverified, as documented in `README.md`.
 - Ran the available Node tests and JavaScript syntax checks again: 12 tests
   passed, 0 failed, and all four syntax checks passed. PHP lint, MySQL/PDO
   execution, transaction tests, and Codd access remain pending; Codd error
   1045 is a project-owner report, not a result reproduced here.
+- Reloaded the merged local page in the shared browser at a 390px requested
+  viewport (375px CSS viewport); the body had no horizontal overflow, the
+  footer rendered, and the background image was referenced by computed CSS.
 - Copilot assistance was used to inspect changed files for accidental
   credential inclusion, review the upstream branch changes, and update this
   documentation. No SQL or schema statements were authored or edited during

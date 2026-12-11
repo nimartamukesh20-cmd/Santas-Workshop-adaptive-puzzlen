@@ -43,6 +43,12 @@ permissions, refresh behavior, responsive overflow, and temporary-result
 messaging. They were not repeated during this database review and do not test
 PHP or persistence.
 
+During the publication review, the updated local page was reloaded in the
+shared browser at a 390px requested viewport (375px CSS viewport). The body
+scroll width matched the viewport, the footer was present, and computed CSS
+referenced the upstream background image. This narrow check is not a
+replacement for the broader device/browser tests above.
+
 ## Remaining gaps and required integration tests
 
 The map is now populated. `/health` reports `queries_present_unverified`,
