@@ -119,6 +119,7 @@ function shuffleBoard() {
     drawBoard();
 }
 document.getElementById('shuffle').addEventListener('click', shuffleBoard);
+
 document.getElementById("start").addEventListener('click', function() {
     moves = 0;
     document.getElementById('moves').textContent = moves;
@@ -126,6 +127,9 @@ document.getElementById("start").addEventListener('click', function() {
     shuffleBoard();
     startTime();
     setHints();
+
+    let music = document.getElementById("bgmusic");
+    music.play();
 });
 
 function checkWin() {
@@ -144,6 +148,7 @@ function checkWin() {
 }
 
 function celebrate() {
+    document.getElementById("bgmusic").pause();
     document.getElementById("result").innerHTML = 
      "Difficulty: " + boardSize + "x" + boardSize + "<br>" +
      "Moves: " + moves + "<br>" +
@@ -155,6 +160,7 @@ document.getElementById("playAgain").addEventListener('click', function() {
     document.getElementById("message").classList.add("hidden");
     shuffleBoard();
     startTime();
+    document.getElementById("bgmusic").play();
 });
 
 document.getElementById("size").addEventListener('change', function() {
@@ -197,6 +203,8 @@ document.getElementById("hint").addEventListener("click", function(){
 
 document.getElementById("restart").addEventListener('click', function() {
     clearInterval(timer);
+    document.getElementById("bgmusic").pause();
+    document.getElementById("bgmusic").currentTime = 0;
     moves=0;
     secs=0;
     document.getElementById("moves").textContent = moves;
@@ -207,6 +215,7 @@ document.getElementById("restart").addEventListener('click', function() {
 
 document.getElementById("giveup").addEventListener('click', function() {
     clearInterval(timer);
+    document.getElementById("bgmusic").pause();
     board =[];
     let totalTiles = boardSize * boardSize;
     for (let i = 1; i < totalTiles; i++) {
@@ -217,3 +226,14 @@ document.getElementById("giveup").addEventListener('click', function() {
     alert("You gave up! The puzzle has been reset.");
 });
 
+document.getElementById("music").addEventListener("click", function(){
+    let music = document.getElementById("bgmusic");
+    if (music.paused){
+        music.play();
+        this.textContent = "🔉Music ON";
+    }
+    else{
+        music.pause();
+        this.textContent = "🔈Music OFF";
+    }
+});

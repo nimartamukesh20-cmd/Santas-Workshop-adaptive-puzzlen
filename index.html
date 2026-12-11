@@ -15,6 +15,7 @@
     </div>
     <button id="start">Start Game</button>
     <button id="shuffle">Shuffle</button>
+    <button id="music">🔉Music ON</button>
     <br><br>
     <select id="size">
         <option value="3">3x3</option>
@@ -28,7 +29,6 @@
         <option value="santa">Santa</option>
         <option value="gingerbread">Gingerbread</option>
     </select>
-    
     <button id="hint">Hint</button>
     <br><br>
     <div id="board"></div>
@@ -43,6 +43,9 @@
             <button id="playAgain">Play Again</button>
         </div>
     </div>
+    <audio id="bgmusic" loop>
+        <source src="audio/jingle.mp3" type="audio/mpeg">
+    </audio>
     <script src="js/game.js"></script>
 </body>
 
