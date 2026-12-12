@@ -1,8 +1,6 @@
 # Santa's Workshop – Adaptive Fifteen Puzzle
 
-A browser-based sliding picture puzzle built around Krishna's existing winter,
-Santa, and gingerbread artwork. The project keeps the existing visual design
-and image assets rather than rebuilding the frontend.
+A browser-based sliding picture puzzle built using royalty-free winter, Santa, and gingerbread artwork from Pixabay. The project features a festive holiday theme while preserving the original visual design and image assets rather than rebuilding the frontend artwork.
 
 ## Play
 
