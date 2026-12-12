@@ -194,3 +194,33 @@ during the project defense.
   credential inclusion, review the upstream branch changes, and update this
   documentation. No SQL or schema statements were authored or edited during
   this publication review.
+
+### Private Codd database configuration
+
+- Updated `api/database.php` to keep existing process-environment settings as
+  the first choice and load any missing settings from
+  `~/.config/santas-workshop/db-config.php`. For the uploaded
+  `~/public_html/WP/project3/api` layout, the home-relative path is derived
+  from `__DIR__`; an existing config file is rejected if its resolved path is
+  inside the web document root.
+- The private PHP file must return the five `PUZZLE_DB_*` string keys.
+  Empty passwords are now rejected. No credential values, SQL statements,
+  or schema definitions were added.
+- The project owner reports successful Codd authentication, PHP 8.5.13 CLI
+  with PDO MySQL, and all eight tables created/verified. These reports do not
+  verify the web PHP SAPI, private-file read permissions, API queries, or
+  transactions; this workspace has no PHP runtime or Codd credentials.
+- Copilot assistance was used to implement and review the private config
+  fallback and update the database/deployment/testing documentation. No
+  changes were pushed or deployed.
+
+### Codd upload status report
+
+- The project owner reports that Codd authentication succeeds, all eight
+  tables have been created and verified, the website folders are uploaded,
+  and the private config file is created outside `public_html`.
+- These are owner-reported deployment facts; the Codd web health endpoint,
+  PDO request path, repository SQL, and live integration scenarios have not
+  been exercised in this workspace.
+- Copilot assistance was used to reconcile README, database, and testing
+  status with that report. Credentials remain outside this repository.

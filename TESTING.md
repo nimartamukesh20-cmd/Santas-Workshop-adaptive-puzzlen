@@ -34,8 +34,10 @@ errors.
 PHP was not available (`php` is not recognized), and neither a MariaDB nor
 MySQL client is installed. Therefore PHP lint, API runtime, PDO binding,
 prepared-query syntax, transaction behavior, and database behavior were not
-tested. The project owner reports Codd authentication error 1045; that report
-was not independently reproduced.
+tested from this workspace. The project owner reports that Codd authentication
+now succeeds, all eight tables are present, website files are uploaded, and
+the private config file has been created. Web-PHP access and live integration
+remain untested.
 
 The project’s prior browser checks covered gameplay, pause/resume, restart,
 hints, keyboard input, reduced motion, theme behavior, audio gesture
@@ -60,10 +62,13 @@ not be runtime-tested here.
 The schema's `music_enabled` column is not exposed by the current preferences
 API or settings UI. Confirm whether to integrate it or leave it unused.
 
-After PHP and authorized Codd test access are available:
+After the private config is readable to web PHP and authorized Codd test
+access is available:
 
-1. Lint every PHP file, then exercise API response, CSRF, validation,
-   authentication, and authorization paths.
+1. Lint every PHP file. Request `/health` through the Codd web SAPI to verify
+   private-config readability and database connection. This health check
+   does not exercise repository queries. Then exercise API response, CSRF,
+   validation, authentication, and authorization paths.
 2. Verify Codd grants, PDO MySQL, MariaDB version, charset, row format, and
    the unique email index.
 3. Test registration transaction rollback, unique-email conflict handling,

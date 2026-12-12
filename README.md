@@ -41,11 +41,14 @@ When database connection or persistence is unavailable, gameplay remains
 available, but results are only in page memory, are identified as temporary,
 and are neither stored in localStorage nor synchronized after refresh.
 
-The project owner reports that Codd MySQL authentication currently returns
-ERROR 1045. PHP and a MariaDB/MySQL client are not installed in this workspace,
-so no PHP syntax/endpoint, Codd connection, or database operation is claimed
-as tested. See [DATABASE_PLAN.md](./DATABASE_PLAN.md) for the query review,
-known gaps, and Codd access checklist.
+The project owner reports that Codd authentication now succeeds, all eight
+tables have been created and verified, the website folders have been uploaded,
+and the private database config file has been created outside `public_html`.
+PHP and a MariaDB/MySQL client are not installed in this workspace, so
+web-PHP configuration, API queries, and database operations have not been
+independently tested here. See
+[DATABASE_PLAN.md](./DATABASE_PLAN.md) for the query review, known gaps, and
+Codd integration checklist.
 
 ## Adaptive difficulty
 
@@ -92,7 +95,12 @@ See [TESTING.md](./TESTING.md) for verified test results and untested items.
 
 ## Database environment
 
-Configure these variables in the PHP process environment:
+Configure these values in the PHP process environment, or return them from
+the private PHP config file at `~/.config/santas-workshop/db-config.php` on
+Codd. The file must be outside `public_html`, return an associative array
+using the five keys below, and be readable by the web PHP process. Environment
+variables take precedence over values in the file. The Codd private-file
+fallback is derived from the API path `~/public_html/WP/project3/api`.
 
 - `PUZZLE_DB_HOST`
 - `PUZZLE_DB_PORT`
@@ -101,7 +109,8 @@ Configure these variables in the PHP process environment:
 - `PUZZLE_DB_PASS`
 
 Never put real credentials in Git, source code, or chat. `.env.example` is an
-empty-name template and `.env` files are ignored.
+empty-name template; PHP does not load `.env` files, and `.env` files are
+ignored.
 
 ## Main project files
 

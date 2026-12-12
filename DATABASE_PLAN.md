@@ -12,9 +12,12 @@ The query review found that all 37 map entries have call sites, and a static
 check matched every call site's bound parameter names against its query
 placeholders. Review of the SQL names and aliases against `schema.sql` and the
 PHP consumers found no missing table/column or result-key mismatch. This was
-static review only: PHP and a MariaDB/MySQL client are unavailable here, and
-there are no Codd credentials, so SQL syntax and runtime behavior have not
-been verified against MariaDB 10.3.39.
+static review only: PHP and a MariaDB/MySQL client are unavailable here.
+The project owner now reports successful Codd authentication and all eight
+tables created and verified, website folders uploaded to
+`public_html/WP/project3`, and the private database config file created
+outside `public_html`. Web-PHP access, API queries, and SQL execution have not
+been independently verified in this workspace.
 
 The professor requires students to author and review SQL. The project owner's
 query values were preserved; no SQL text or schema statement was generated or
@@ -93,8 +96,9 @@ issues.
 - Large all-time leaderboard/history result sets may require indexes or
   pagination if the data grows. The leaderboard candidates are ranked in PHP,
   so all eligible candidates are currently read.
-- Codd authentication reportedly returns MySQL error 1045. This report has
-  not been independently reproduced.
+- The project owner reports that the earlier Codd authentication error 1045
+  is resolved and that all eight tables are present. This has not been
+  independently reproduced from this workspace.
 
 ## Data contracts reviewed
 
@@ -121,17 +125,19 @@ Repository mapping decodes board JSON text into validated integer lists and
 casts database numeric fields to PHP integers/floats. Timestamps are written
 as UTC `DATETIME` values by the PHP services.
 
-## Codd access and deployment checklist
+## Codd integration checklist
 
-Do not deploy to Codd or claim database-backed operation until these steps
-are complete:
+Do not claim database-backed operation until these steps are complete:
 
-1. Ask the instructor/DBA to confirm the assigned username, database, host,
-   port, password validity, grants, network access, and Codd MariaDB version.
-2. Configure `PUZZLE_DB_HOST`, `PUZZLE_DB_PORT`, `PUZZLE_DB_NAME`,
-   `PUZZLE_DB_USER`, and `PUZZLE_DB_PASS` only in the PHP process environment.
+1. Request the API health endpoint from a browser to verify that web PHP can
+   read the private config and connect to MySQL. The PHP CLI configuration
+   does not establish web-PHP access or `open_basedir` behavior.
+2. Provide `PUZZLE_DB_HOST`, `PUZZLE_DB_PORT`, `PUZZLE_DB_NAME`,
+   `PUZZLE_DB_USER`, and `PUZZLE_DB_PASS` in the PHP process environment or
+   the private file `~/.config/santas-workshop/db-config.php`, outside
+   `public_html`. The project owner reports the private file has been created.
    Never commit credentials or paste them into chat.
-3. Install/confirm PHP and PDO MySQL, then lint every PHP file.
+3. Confirm PHP and PDO MySQL in the web SAPI, then lint every PHP file.
 4. Connect only to an approved test schema and execute every repository path.
    Verify duplicate registration, ownership, two concurrent game starts,
    move conflicts, pause accounting, duplicate completion rollback, adaptive
