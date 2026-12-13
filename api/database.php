@@ -10,7 +10,7 @@ final class Database
     private static function privateConfiguration(): array
     {
         // On Codd the API is deployed under ~/public_html/WP/project3/api.
-        $configPath = dirname(__DIR__, 4) . DIRECTORY_SEPARATOR .
+        $configPath = dirname(__DIR__, 5) . DIRECTORY_SEPARATOR .
             '.config' . DIRECTORY_SEPARATOR . 'santas-workshop' . DIRECTORY_SEPARATOR .
             'db-config.php';
         $resolvedPath = realpath($configPath);

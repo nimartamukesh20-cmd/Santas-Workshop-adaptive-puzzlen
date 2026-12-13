@@ -19,7 +19,7 @@
         constructor(options) {
             const settings = options || {};
             this.endpoint = settings.endpoint || "api/index.php";
-            this.fetchImpl = settings.fetchImpl || fetch;
+            this.fetchImpl = settings.fetchImpl || window.fetch.bind(window);
             this.csrfToken = null;
             this.csrfRequest = null;
             this.authenticated = false;
@@ -72,6 +72,7 @@
                 }
                 return data;
             } catch (error) {
+                console.error("REAL ERROR:", error);
                 if (error instanceof ApiError) throw error;
                 if (error && error.name === "AbortError") {
                     throw new ApiError("The API request timed out. Gameplay can continue temporarily.", 0, "request_timeout");
