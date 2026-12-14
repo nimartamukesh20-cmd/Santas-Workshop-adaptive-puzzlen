@@ -86,8 +86,10 @@ try {
         'POST /auth/logout',
         'GET /profile',
         'PATCH /profile',
+        'POST /profile',
         'GET /preferences',
         'PATCH /preferences',
+        'POST /preferences',
         'POST /games/start',
         'POST /games/move',
         'POST /games/pause',
@@ -127,9 +129,9 @@ try {
     if ($path === '/users/register' || $path === '/auth/login') {
         validatedEmail($body['email'] ?? null);
         validatedPassword($body['password'] ?? null);
-    } elseif ($path === '/profile' && $method === 'PATCH') {
+    } elseif ($path === '/profile' && ($method === 'PATCH' || $method === 'POST')) {
         validatedProfile($body);
-    } elseif ($path === '/preferences' && $method === 'PATCH') {
+    } elseif ($path === '/preferences' && ($method === 'PATCH' || $method === 'POST')) {
         validatedPreferences($body);
     } elseif ($path === '/games/start') {
         validatedBoardSize($body['boardSize'] ?? null);
@@ -163,11 +165,11 @@ try {
         $data = (new AuthService($repository))->login($body);
     } elseif ($path === '/profile' && $method === 'GET') {
         $data = (new AuthService($repository))->profile($userId);
-    } elseif ($path === '/profile' && $method === 'PATCH') {
+    } elseif ($path === '/profile' && ($method === 'PATCH' || $method === 'POST')) {
         $data = (new AuthService($repository))->updateProfile($userId, $body);
     } elseif ($path === '/preferences' && $method === 'GET') {
         $data = (new AuthService($repository))->preferences($userId);
-    } elseif ($path === '/preferences' && $method === 'PATCH') {
+    } elseif ($path === '/preferences' && ($method === 'PATCH' || $method === 'POST')) {
         $data = (new AuthService($repository))->updatePreferences($userId, $body);
     } elseif ($path === '/games/start') {
         $data = (new GameService($repository))->start($userId, $body);

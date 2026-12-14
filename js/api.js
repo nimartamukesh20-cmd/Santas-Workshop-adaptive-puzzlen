@@ -72,7 +72,6 @@
                 }
                 return data;
             } catch (error) {
-                console.error("REAL ERROR:", error);
                 if (error instanceof ApiError) throw error;
                 if (error && error.name === "AbortError") {
                     throw new ApiError("The API request timed out. Gameplay can continue temporarily.", 0, "request_timeout");
@@ -126,16 +125,16 @@
             return this.request("/profile");
         }
 
-        saveProfile(body) {
-            return this.request("/profile", { method: "PATCH", body });
-        }
+       saveProfile(body) {
+        return this.request("/profile", { method: "POST", body });
+    }
 
         getPreferences() {
             return this.request("/preferences");
         }
 
         savePreferences(body) {
-            return this.request("/preferences", { method: "PATCH", body });
+            return this.request("/preferences", { method: "POST", body });
         }
 
         startGame(body) {
