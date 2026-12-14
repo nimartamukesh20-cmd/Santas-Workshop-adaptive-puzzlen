@@ -124,3 +124,21 @@ ignored.
 - `DATABASE_PLAN.md` – manual database operations and deployment checklist
 - `TESTING.md` – validation evidence and remaining test plan
 - `DEVELOPMENT_JOURNAL.md` – implementation decisions and AI assistance record
+
+## Video Defense Timestamps
+
+| **Segment** | **Speaker (CSC 4370 / U)** | **Question / Defense** | **Contribution & Evidence** | **Timestamp** |
+|---|---|---|---|---|
+| **Slide 1 – Intro** | Krishna & Nimarta | Framing (Q7/Q10/Q11) | [Live Codd App](https://codd.cs.gsu.edu/~nimarta1/WP/project3/), `index.html`, `DEVELOPMENT_JOURNAL.md` | 00:00–01:30 |
+| **Slide 2 – Planning & Team Roles** | Krishna & Nimarta | **Q7-U**, **Q9-U** | Core-first planning, `DEVELOPMENT_JOURNAL.md`, GitHub history/PRs, UI/hint/sound + backend integration | 01:35–03:13 |
+| **Slide 3 – Puzzle Rules & Shuffling** | Krishna | **Q1-U** | `js/puzzle.js` (`createSolvedBoard`, `slide`, `isSolved`, `shuffleBoard`, `legalNeighbors`), `js/game.js` (`moveTile`), `tests/puzzle.test.js` | 03:13–05:49 |
+| **Slide 4 – Move Flow & Full Trace** | Nimarta | **Q2-U**, **D1-U** | `js/game.js` (`moveTile`, `queueRemoteMove`), `js/api.js` (`Client.request`, `getCsrfToken`, `moveGame`), `api/index.php`, `api/services.php` (`GameService::move`), `api/repository.php` (`recordGameMove`), `schema.sql` (`game_sessions`, `game_moves`) | 05:49–09:20 |
+| **Slide 5 – Keyboard & Accessibility** | Krishna | **Q5-U** | `index.html` (`<main>`, `<header>`, `<section>`, `<form>`, `<label>`, `role="grid"`, `role="status"`, `role="dialog"`), `js/game.js` (`drawBoard`, `onBoardKeyDown`, popup focus/trap) | 09:20–11:52 |
+| **Slide 6 – Screen Sizes & Themes** | Krishna | **Q6-U** | `css/styles.css` (`--board-size`, `aspect-ratio: 1`, `body.night`, `@media (max-width: 640px)`, `@media (prefers-reduced-motion: reduce)`), `js/game.js` (`updateBoardImageSize`, `celebrate`) | 11:52–13:22 |
+| **Slide 7 – Project Structure & Adaptive Difficulty** | Nimarta | **Q10-U** | VS Code folders, `api/services.php` (`GameService::complete`, `GameService::abandon`), `api/game_rules.php` (`PuzzleRules::nextDifficulty`, `PuzzleRules::performanceScore`) | 13:22–15:29 |
+| **Slide 8 – Database & Temporary Mode** | Nimarta | **Q3-U** | `schema.sql` (8 tables & foreign keys), `api/repository.php` (`ManualSqlRepository::statement`), `js/game.js` temporary fallback | 15:29–16:58 |
+| **Slide 9 – Input Checks & Data Protection** | Nimarta | **Q4-U**, **D4-U** | `js/game.js` (`moveTile`), `js/account.js`, `api/bootstrap.php` (`requireCsrfToken`, `requireAuthenticatedUser`), `api/index.php`, `api/services.php`, `api/repository.php` (`recordGameMove` transaction) | 16:58–18:27 |
+| **Slide 10 – Git, Tests & Bug Fix** | Krishna | **Q8-U**, **D2-U** | Commit `94e2262` ("Improve Hint system"), `js/game.js`, `tests/puzzle.test.js`, `tests/api.test.js`, `TESTING.md` | 18:27–20:28 |
+| **Slide 11 – Why PHP + MySQL** | Nimarta | **D3-U** | Browser-only vs. PHP/MySQL + fallback trade-off (`DEVELOPMENT_JOURNAL.md`, `api/services.php`, `api/repository.php`, `js/game.js`) | 20:28–21:24 |
+| **Slide 12 – Tricky Area & Refactor Plan** | Krishna | **D5-U** | `js/game.js` (`activeRemoteSession`, `pendingServerOperations`, `gameGeneration`, `startGame`, `queueRemoteMove`, `togglePause`, `finishGame`, `markAbandoned`) | 21:24–22:48 |
+| **Slide 13 – Codd Setup & Wrap-Up** | Nimarta | **Q11-U** | `README.md`, `schema.sql`, `api/database.php` (`Database::privateConfiguration`), `DEVELOPMENT_JOURNAL.md`, Codd/GitHub/Video links | 22:48–TBD |
