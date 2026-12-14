@@ -142,3 +142,8 @@ ignored.
 | **Slide 11 – Why PHP + MySQL** | Nimarta | **D3-U** | Browser-only vs. PHP/MySQL + fallback trade-off (`DEVELOPMENT_JOURNAL.md`, `api/services.php`, `api/repository.php`, `js/game.js`) | 20:28–21:24 |
 | **Slide 12 – Tricky Area & Refactor Plan** | Krishna | **D5-U** | `js/game.js` (`activeRemoteSession`, `pendingServerOperations`, `gameGeneration`, `startGame`, `queueRemoteMove`, `togglePause`, `finishGame`, `markAbandoned`) | 21:24–22:48 |
 | **Slide 13 – Codd Setup & Wrap-Up** | Nimarta | **Q11-U** | `README.md`, `schema.sql`, `api/database.php` (`Database::privateConfiguration`), `DEVELOPMENT_JOURNAL.md`, Codd/GitHub/Video links | 22:48–TBD |
+
+
+
+## AI DISCLOSURE 
+We used ChatGPT to help troubleshoot issues encountered during development, particularly the database connectivity issue discussed in Slide 8. AI assistance helped us better understand the integration of PHP with MySQL, identify potential causes of connection errors, and explore solutions. We also used AI to help debug and resolve technical issues encountered throughout the project.
